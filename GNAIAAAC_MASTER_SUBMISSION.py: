@@ -1,0 +1,114 @@
+# GNAIAAAC_MASTER_SUBMISSION.py
+
+"""
+Master Submission Script for GNAIAAAC ROOT OCEAN / PURE WATER Project
+Generates all necessary submission files: PDF, Word, Excel, PowerPoint.
+Run once to create a complete submission package.
+"""
+
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+from reportlab.lib.styles import getSampleStyleSheet
+from docx import Document
+from openpyxl import Workbook
+from pptx import Presentation
+
+# ---------- PDF Generator ----------
+def generate_pdf():
+    doc = SimpleDocTemplate("GNAIAAAC_MASTER_ROOT.pdf")
+    styles = getSampleStyleSheet()
+    content = []
+
+    content.append(Paragraph("GNAIAAAC LLC: ROOT OCEAN / PURE WATER", styles['Title']))
+    content.append(Spacer(1, 12))
+
+    content.append(Paragraph(
+        "Mission: Deliver global water purity through AI-driven monitoring, quantum-assisted modeling, and decentralized infrastructure.",
+        styles['BodyText']
+    ))
+    content.append(Spacer(1, 12))
+
+    content.append(Paragraph(
+        "Core Technologies: AI Sleeping Agent, Atomic Isotope Analysis (δ18O / δ2H), ML-driven purification optimization.",
+        styles['BodyText']
+    ))
+    content.append(Spacer(1, 12))
+
+    content.append(Paragraph(
+        "Outcome: 99.999% water purification, scalable globally, aligned with SDG 6.",
+        styles['BodyText']
+    ))
+
+    doc.build(content)
+    print("PDF Generated: GNAIAAAC_MASTER_ROOT.pdf")
+
+# ---------- Word DOCX Generator ----------
+def generate_docx():
+    doc = Document()
+    doc.add_heading('ROOT OCEAN / PURE WATER', 0)
+    doc.add_paragraph(
+        'This document represents a global framework for AI-driven water purification and public health resilience.'
+    )
+    doc.add_heading('Core Purpose', 1)
+    doc.add_paragraph(
+        'Improve water safety, sanitation, and climate resilience using machine learning and quantum modeling.'
+    )
+    doc.add_heading('Technology Stack', 1)
+    doc.add_paragraph(
+        'AI Sleeping Agent, Quantum Simulation, Bioinformatics, Smart Filtration Systems.'
+    )
+    doc.save('ROOT_OCEAN_MASTER.docx')
+    print("Word File Created: ROOT_OCEAN_MASTER.docx")
+
+# ---------- Excel Budget Generator ----------
+def generate_excel():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Budget Overview"
+
+    ws.append(["Category", "Phase I ($150k)", "Phase II ($850k)", "Justification"])
+    ws.append(["AI Development", 50000, 250000, "Machine learning systems"])
+    ws.append(["Quantum Research", 30000, 200000, "Simulation models"])
+    ws.append(["Hardware", 40000, 300000, "Filtration + sensors"])
+    ws.append(["Operations", 30000, 100000, "Deployment & maintenance"])
+
+    wb.save("GNAIAAAC_Budget.xlsx")
+    print("Excel Budget Created: GNAIAAAC_Budget.xlsx")
+
+# ---------- PowerPoint Deck Generator ----------
+def generate_pptx():
+    prs = Presentation()
+    # Slide 1
+    slide = prs.slides.add_slide(prs.slide_layouts[0])
+    slide.shapes.title.text = "GNAIAAAC LLC"
+    slide.placeholders[1].text = "Root Ocean / Pure Water System"
+    # Slide 2
+    slide = prs.slides.add_slide(prs.slide_layouts[1])
+    slide.shapes.title.text = "The Problem"
+    slide.placeholders[1].text = "Global water contamination and infrastructure failure"
+    # Slide 3
+    slide = prs.slides.add_slide(prs.slide_layouts[1])
+    slide.shapes.title.text = "The Solution"
+    slide.placeholders[1].text = "AI + Quantum + Autonomous Water Purification"
+    # Slide 4
+    slide = prs.slides.add_slide(prs.slide_layouts[1])
+    slide.shapes.title.text = "Technology"
+    slide.placeholders[1].text = "AI Sleeping Agent + Atomic Analysis"
+    # Slide 5
+    slide = prs.slides.add_slide(prs.slide_layouts[1])
+    slide.shapes.title.text = "Vision"
+    slide.placeholders[1].text = "Water as a Universal Human Right"
+
+    prs.save("GNAIAAAC_Executive_Deck.pptx")
+    print("PowerPoint Created: GNAIAAAC_Executive_Deck.pptx")
+
+# ---------- Master Runner ----------
+def main():
+    print("Generating ALL GNAIAAAC submission files...")
+    generate_pdf()
+    generate_docx()
+    generate_excel()
+    generate_pptx()
+    print("✅ All files generated successfully!")
+
+if __name__ == "__main__":
+    main()
